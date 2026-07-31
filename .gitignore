@@ -1,0 +1,24 @@
+# Local Power BI files
+*.pbix
+PowerBI/
+
+# Raw source datasets
+Raw_Data/
+
+# Backups and archives
+archive.zip
+*.zip
+*.bak
+*.tmp
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Office temporary files
+~$*
+
+# Operating system files
+desktop.ini
+.DS_Store
+Thumbs.db
