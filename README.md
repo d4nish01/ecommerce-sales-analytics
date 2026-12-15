@@ -121,10 +121,16 @@ git clone https://github.com/d4nish01/ecommerce-sales-analytics.git
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install pandas
 ```
 
-Open the Jupyter Notebook and execute the analysis.
+Profile the raw CSVs. The raw folder is not committed (see `.gitignore`), so point the script at your own copy:
+
+```bash
+python Python/01_basic_data_profiling.py path/to/Raw_Data
+```
+
+With no argument the script looks for `Raw_Data/` at the repository root and exits with a usage message if it is missing.
 
 ---
 
