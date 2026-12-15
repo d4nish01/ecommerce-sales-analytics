@@ -1,11 +1,22 @@
-import pandas as pd
 import os
+import sys
 
-# Raw data folder path
-raw_folder = r"C:\Users\hp\Desktop\Olist_Ecommerce_Project\Raw_Data"
+import pandas as pd
+
+# Pass the folder that holds the raw CSVs as the first argument. With no argument
+# the script looks for Raw_Data/ next to the repository root, which is where the
+# .gitignore expects the source files to sit.
+default_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Raw_Data")
+raw_folder = sys.argv[1] if len(sys.argv) > 1 else default_folder
+
+if not os.path.isdir(raw_folder):
+    sys.exit(
+        f"Raw data folder not found: {raw_folder}\n"
+        "Usage: python Python/01_basic_data_profiling.py <folder-with-csv-files>"
+    )
 
 # Get all CSV files
-csv_files = [file for file in os.listdir(raw_folder) if file.endswith(".csv")]
+csv_files = sorted(file for file in os.listdir(raw_folder) if file.endswith(".csv"))
 
 print("Total CSV files found:", len(csv_files))
 print("-" * 50)
